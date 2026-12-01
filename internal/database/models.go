@@ -10,6 +10,23 @@ import (
 	"github.com/google/uuid"
 )
 
+type Feed struct {
+	ID        int64
+	CreatedAt time.Time
+	UpdatedAt time.Time
+	Name      string
+	Url       string
+	UserID    uuid.UUID
+}
+
+type FeedFollow struct {
+	ID        int64
+	CreatedAt time.Time
+	UpdatedAt time.Time
+	UserID    uuid.UUID
+	FeedID    int64
+}
+
 type User struct {
 	ID        uuid.UUID
 	CreatedAt time.Time

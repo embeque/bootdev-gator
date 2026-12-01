@@ -12,3 +12,7 @@ delete from users;
 
 -- name: GetUsers :many
 select * from users;
+
+-- name: GetUserFromId :one
+select * from users
+where id = $1;
