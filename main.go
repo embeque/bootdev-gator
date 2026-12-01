@@ -1,14 +1,18 @@
 package main
 
 import (
+	"database/sql"
 	"fmt"
 	"os"
 
 	"github.com/embeque/gator/internal/config"
+	"github.com/embeque/gator/internal/database"
+	_ "github.com/lib/pq"
 )
 
 type state struct {
 	config *config.Config
+	db     *database.Queries
 }
 
 func getCommand(cliargs []string) command {
@@ -33,14 +37,29 @@ func main() {
 		fmt.Printf("ConfigError:%v", err)
 		os.Exit(1)
 	}
+
+	// database connection
+	dbURL := cfg.DB_URL
+	db, err := sql.Open("postgres", dbURL)
+	if err != nil {
+		fmt.Printf("DatabaseConnectionError: cannot open connection: %v", err)
+		os.Exit(1)
+	}
+
 	s := state{
 		config: &cfg,
 	}
+	s.db = database.New(db)
+
 	cmds := commands{
 		registry: make(map[string]func(*state, command) error),
 	}
 
 	cmds.register("login", handlerLogin)
+	cmds.register("register", handlerRegister)
+	cmds.register("reset", handlerReset)
+	cmds.register("users", handlerUsers)
+	cmds.register("agg", handlerAgg)
 
 	args := os.Args
 	if len(args) < 2 {
