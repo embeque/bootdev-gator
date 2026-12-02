@@ -8,7 +8,7 @@ create table posts (
     description text not null,
     published_at timestamp,
     feed_id bigserial not null,
-    foreign key (feed_id) references feeds(id)
+    foreign key (feed_id) references feeds(id) on delete cascade
 );
 
 -- +goose Down

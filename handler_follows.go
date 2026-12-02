@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/embeque/gator/internal/database"
+	"github.com/embeque/bootdev-gator/internal/database"
 )
 
 func addFollow(user database.User, feed database.Feed, s *state) (follow []database.CreateFeedFollowRow, err error) {

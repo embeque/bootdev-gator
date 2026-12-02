@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/embeque/gator/internal/database"
+	"github.com/embeque/bootdev-gator/internal/database"
 )
 
 func scrapeFeeds(s *state) error {

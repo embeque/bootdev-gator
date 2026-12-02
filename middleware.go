@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/embeque/gator/internal/database"
+	"github.com/embeque/bootdev-gator/internal/database"
 )
 
 func middlewareLoggedIn(handler func(s *state, cmd command, user database.User) error) func(*state, command) error {

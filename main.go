@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/embeque/gator/internal/config"
-	"github.com/embeque/gator/internal/database"
+	"github.com/embeque/bootdev-gator/internal/config"
+	"github.com/embeque/bootdev-gator/internal/database"
 	_ "github.com/lib/pq"
 )
 

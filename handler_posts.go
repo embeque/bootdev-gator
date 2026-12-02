@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/embeque/gator/internal/database"
+	"github.com/embeque/bootdev-gator/internal/database"
 )
 
 func handlerBrowse(s *state, cmd command, user database.User) error {

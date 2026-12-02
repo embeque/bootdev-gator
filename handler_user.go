@@ -7,7 +7,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/embeque/gator/internal/database"
+	"github.com/embeque/bootdev-gator/internal/database"
 )
 
 func handlerLogin(s *state, cmd command) error {
