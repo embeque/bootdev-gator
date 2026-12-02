@@ -12,7 +12,7 @@ import (
 
 func handlerLogin(s *state, cmd command) error {
 	if len(cmd.arguments) != 1 {
-		return fmt.Errorf("ArgumentError: login handler expects only one argument - username")
+		return fmt.Errorf("ArgumentError: login handler expects only one argument - username\n")
 	}
 	username := cmd.arguments[0]
 	_, err := s.db.GetUser(context.Background(), username)
@@ -28,7 +28,7 @@ func handlerLogin(s *state, cmd command) error {
 
 func handlerRegister(s *state, cmd command) error {
 	if len(cmd.arguments) != 1 {
-		return fmt.Errorf("ArgumentError: login handler expects only one argument - username")
+		return fmt.Errorf("ArgumentError: login handler expects only one argument - username\n")
 	}
 	username := cmd.arguments[0]
 	userParams := database.CreateUserParams{
@@ -51,7 +51,7 @@ func handlerRegister(s *state, cmd command) error {
 func handlerReset(s *state, cmd command) error {
 	err := s.db.DeleteAllUsers(context.Background())
 	if err != nil {
-		return fmt.Errorf("RecordDeletionError: cannot delete users from the table: %v", err)
+		return fmt.Errorf("RecordDeletionError: cannot delete users from the table: %v\n", err)
 	}
 	fmt.Println("All the records from the 'users' table has been deleted.")
 	return nil

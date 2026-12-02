@@ -34,7 +34,7 @@ func main() {
 	// fmt.Printf("Hello world")
 	cfg, err := config.Read()
 	if err != nil {
-		fmt.Printf("ConfigError:%v", err)
+		fmt.Printf("ConfigError:%v\n", err)
 		os.Exit(1)
 	}
 
@@ -42,7 +42,7 @@ func main() {
 	dbURL := cfg.DB_URL
 	db, err := sql.Open("postgres", dbURL)
 	if err != nil {
-		fmt.Printf("DatabaseConnectionError: cannot open connection: %v", err)
+		fmt.Printf("DatabaseConnectionError: cannot open connection: %v\n", err)
 		os.Exit(1)
 	}
 
@@ -59,15 +59,20 @@ func main() {
 	cmds.register("register", handlerRegister)
 	cmds.register("reset", handlerReset)
 	cmds.register("users", handlerUsers)
+
 	cmds.register("agg", handlerAgg)
-	cmds.register("addfeed", handlerAddFeed)
+	cmds.register("addfeed", middlewareLoggedIn(handlerAddFeed))
 	cmds.register("feeds", handlerFeeds)
-	cmds.register("follow", handlerFollow)
-	cmds.register("following", handlerFollowing)
+
+	cmds.register("follow", middlewareLoggedIn(handlerFollow))
+	cmds.register("following", middlewareLoggedIn(handlerFollowing))
+	cmds.register("unfollow", middlewareLoggedIn(handlerUnfollow))
+
+	cmds.register("browse", middlewareLoggedIn(handlerBrowse))
 
 	args := os.Args
 	if len(args) < 2 {
-		fmt.Printf("ArgumentError: Less than 2 args")
+		fmt.Printf("ArgumentError: Less than 2 args\n")
 		os.Exit(1)
 	}
 
@@ -75,7 +80,7 @@ func main() {
 
 	err = cmds.run(&s, cmd)
 	if err != nil {
-		fmt.Printf("RuningError: cannot run command dur to: %v", err)
+		fmt.Printf("RuningError: cannot run command dur to: %v\n", err)
 		os.Exit(1)
 	}
 	os.Exit(0)

@@ -28,9 +28,10 @@ type RSSItem struct {
 func fetchFeed(ctx context.Context, feedURL string) (*RSSFeed, error) {
 	var feed *RSSFeed
 
+	fmt.Printf("Making Request to: %s\n", feedURL)
 	req, err := http.NewRequestWithContext(ctx, "GET", feedURL, nil)
 	if err != nil {
-		return feed, fmt.Errorf("HttpError: request cannot be made:\n%v", err)
+		return feed, fmt.Errorf("HttpError: request cannot be made:\n%v\n\n", err)
 	}
 
 	req.Header.Set("User-Agent", "gator")
@@ -38,18 +39,18 @@ func fetchFeed(ctx context.Context, feedURL string) (*RSSFeed, error) {
 	client := http.Client{}
 	res, err := client.Do(req)
 	if err != nil {
-		return feed, fmt.Errorf("HttpError: cannot get response of request made:\n%v", err)
+		return feed, fmt.Errorf("HttpError: cannot get response of request made:\n%v\n\n", err)
 	}
 	defer res.Body.Close()
 
 	data, err := io.ReadAll(res.Body)
 	if err != nil {
-		return feed, fmt.Errorf("ReadingDataError: cannot read data of response:\n%v", err)
+		return feed, fmt.Errorf("ReadingDataError: cannot read data of response:\n%v\n", err)
 	}
 
 	err = xml.Unmarshal(data, &feed)
 	if err != nil {
-		return feed, fmt.Errorf("DecodingError: cannot decode data:\n%v", err)
+		return feed, fmt.Errorf("DecodingError: cannot decode data:\n%v\n", err)
 	}
 
 	feed.Channel.Title = html.UnescapeString(feed.Channel.Title)
